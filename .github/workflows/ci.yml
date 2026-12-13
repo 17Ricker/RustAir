@@ -13,7 +13,7 @@ jobs:
     name: Privacy & Exposure Audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run privacy leak audit
         run: python3 scripts/privacy_audit.py
 
@@ -21,7 +21,7 @@ jobs:
     name: Rust Build & Unit Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install libusb development headers
         run: sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev pkg-config
       - uses: dtolnay/rust-toolchain@stable
@@ -37,7 +37,7 @@ jobs:
       run:
         working-directory: academy
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 20

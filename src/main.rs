@@ -522,7 +522,7 @@ fn parse_cli_args() -> CliConfig {
 
 fn print_help() {
     println!(
-        "rtl8187-macos-rs — Sniffer & Driver Didattico User-Space per NETGEAR WG111v3 (RTL8187B)\n\
+        "RustAir — Sniffer & Driver Didattico User-Space per NETGEAR WG111v3 (RTL8187B)\n\
          \n\
          USO:\n\
          \tcargo run [OPZIONI]\n\

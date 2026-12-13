@@ -1,10 +1,10 @@
 [package]
-name = "rtl8187-macos-rs"
+name = "rustair"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-2.0-only"
-repository = "https://github.com/17Ricker/rtl8187-macos-rs"
-homepage = "https://17ricker.github.io/rtl8187-macos-rs/"
+repository = "https://github.com/17Ricker/RustAir"
+homepage = "https://17ricker.github.io/RustAir/"
 description = "Educational user-space IEEE 802.11 passive sniffer & driver in Rust (rusb/libusb) for Realtek RTL8187B / NETGEAR WG111v3"
 keywords = ["wifi", "80211", "rtl8187", "libusb", "pcap"]
 categories = ["hardware-support", "network-programming"]

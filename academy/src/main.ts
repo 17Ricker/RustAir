@@ -731,7 +731,7 @@ function renderApp(): void {
             <polyline points="5,18 9,18 11,9 15,19 18,12 23,12" fill="none" stroke="#1b6c80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <div>
-            <div class="brand-title">rtl8187-rs</div>
+            <div class="brand-title">RustAir</div>
             <div class="brand-sub">Academy · WG111v3</div>
           </div>
         </div>

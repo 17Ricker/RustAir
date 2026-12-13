@@ -1,4 +1,4 @@
-# Contributing to `rtl8187-macos-rs`
+# Contributing to `RustAir`
 
 Contributions, bug fixes, hardware compatibility reports (other RTL8187B/RTL8225z2 dongles), and documentation improvements in **English, Italian, or Spanish** are warmly welcome.
 

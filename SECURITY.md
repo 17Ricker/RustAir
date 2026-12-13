@@ -1,7 +1,7 @@
 # Security & Privacy Policy
 
 ## Supported Scope
-`rtl8187-macos-rs` is an **educational, receive-only (passive RX) user-space USB driver** and interactive learning academy for Realtek RTL8187B (`0846:4260`) devices.
+`RustAir` is an **educational, receive-only (passive RX) user-space USB driver** and interactive learning academy for Realtek RTL8187B (`0846:4260`) devices.
 
 - **No packet injection or active wireless attack frames** (no deauthentication, disassociation, beacon flooding, or arbitrary TX injection) are implemented or accepted in this repository.
 - Hardware setup requires root/udev permissions only for the targeted USB VID:PID inside an isolated sandbox VM (`rtl8187-sandbox`) rather than installing kernel extensions or system-wide privileges on the host macOS machine.

@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/media/icon.svg" width="112" alt="Icono rtl8187-macos-rs"></p>
+<p align="center"><img src="docs/media/icon.svg" width="112" alt="Icono RustAir"></p>
 
-<h1 align="center">rtl8187-macos-rs</h1>
+<h1 align="center">RustAir</h1>
 
 <p align="center"><b>Comunícate directamente con un adaptador Wi-Fi de 2,4 GHz en Rust user-space puro.</b><br>
 Un controlador en 7 módulos, sniffer pasivo IEEE 802.11 y Academia interactiva para Realtek RTL8187B (<code>0846:4260</code>).<br>
@@ -10,19 +10,19 @@ Sin extensiones de kernel en macOS, sin inyección de paquetes y sin telemetría
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--only-1c1d22?style=flat-square" alt="Licencia GPL-2.0-only"></a>
   <img src="https://img.shields.io/badge/Rust-1.75%2B-1c1d22?style=flat-square" alt="Rust 1.75 o superior">
   <img src="https://img.shields.io/badge/RTL8187B-0846%3A4260-1b6c80?style=flat-square" alt="Realtek RTL8187B 0846:4260">
-  <a href="https://github.com/17Ricker/rtl8187-macos-rs/actions/workflows/ci.yml"><img src="https://github.com/17Ricker/rtl8187-macos-rs/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://17ricker.github.io/rtl8187-macos-rs/?lang=es"><img src="https://img.shields.io/badge/Academy-Live%20Demo-1b6c80?style=flat-square" alt="Academia interactiva"></a>
+  <a href="https://github.com/17Ricker/RustAir/actions/workflows/ci.yml"><img src="https://github.com/17Ricker/RustAir/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://17ricker.github.io/RustAir/?lang=es"><img src="https://img.shields.io/badge/Academy-Live%20Demo-1b6c80?style=flat-square" alt="Academia interactiva"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.it.md">Italiano</a> · <b>Español</b></p>
 
-<p align="center"><img src="docs/media/es/academy-overview.png" width="820" alt="Vista general de rtl8187-rs Academy con telemetría de hardware, gráfico TX Power EEPROM y plan de 7 módulos"></p>
+<p align="center"><img src="docs/media/es/academy-overview.png" width="820" alt="Vista general de RustAir Academy con telemetría de hardware, gráfico TX Power EEPROM y plan de 7 módulos"></p>
 
 ## Por qué
 
 Estudiar o escribir un controlador inalámbrico suele implicar módulos del kernel en C, riesgo de *kernel panic* y firma de drivers, especialmente en macOS Apple Silicon donde adaptadores USB clásicos como el NETGEAR WG111v3 (`0846:4260`) perdieron soporte hace años.
 
-`rtl8187-macos-rs` traslada toda la lógica del controlador a **Rust user-space sin privilegios de kernel** sobre `libusb` (`rusb`), ejecutado dentro de una VM Linux aislada con passthrough USB (`rtl8187-sandbox` en Lima/QEMU). Cada escritura en registros, pulso de reloj EEPROM Microwire, cálculo PLL y decodificación 802.11 queda documentado y verificable en la Academia interactiva.
+`RustAir` traslada toda la lógica del controlador a **Rust user-space sin privilegios de kernel** sobre `libusb` (`rusb`), ejecutado dentro de una VM Linux aislada con passthrough USB (`rtl8187-sandbox` en Lima/QEMU). Cada escritura en registros, pulso de reloj EEPROM Microwire, cálculo PLL y decodificación 802.11 queda documentado y verificable en la Academia interactiva.
 
 ## Qué incluye
 
@@ -58,7 +58,7 @@ WG111v3 físico (0846:4260)
 
 1. **Detección y validación:** reclama la interfaz USB `0`, lee la firma EEPROM `0x8129` (`93C46`) y verifica que `IDR0..5` coincida con las palabras EEPROM `0x07..0x09`.
 2. **Encendido de radio y Monitor Mode:** aplica la secuencia `rtl8187b_init_hw` de 85 escrituras, arranca el transceptor `RTL8225z2`, activa Monitor Mode en `RX_CONF (0xFF44)` y sintoniza canales de 2,4 GHz `1..13`.
-3. **Captura o streaming en vivo:** lee tramas Bulk IN `0x83`, procesa los 20 bytes de metadatos hardware, exporta archivos `.pcap` para Wireshark o emite eventos SSE hacia la [Academia en línea](https://17ricker.github.io/rtl8187-macos-rs/?lang=es).
+3. **Captura o streaming en vivo:** lee tramas Bulk IN `0x83`, procesa los 20 bytes de metadatos hardware, exporta archivos `.pcap` para Wireshark o emite eventos SSE hacia la [Academia en línea](https://17ricker.github.io/RustAir/?lang=es).
 
 ## Requisitos
 
@@ -74,14 +74,14 @@ WG111v3 físico (0846:4260)
 Puedes ejecutar todas las pruebas unitarias (parser, EEPROM, PLL, validación CORS) y abrir la Academia en cualquier equipo sin adaptador USB físico:
 
 ```bash
-git clone https://github.com/17Ricker/rtl8187-macos-rs.git
-cd rtl8187-macos-rs
+git clone https://github.com/17Ricker/RustAir.git
+cd RustAir
 
 cargo test --verbose
 cd academy && npm ci && npx tsc --noEmit && npm run dev
 ```
 
-O abre directamente la demo publicada en **[17ricker.github.io/rtl8187-macos-rs](https://17ricker.github.io/rtl8187-macos-rs/?lang=es)**.
+O abre directamente la demo publicada en **[17ricker.github.io/RustAir](https://17ricker.github.io/RustAir/?lang=es)**.
 
 ### Ejecutar con hardware real (VM Lima/QEMU en macOS)
 

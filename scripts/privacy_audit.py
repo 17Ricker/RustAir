@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Privacy & Exposure Gate for `rtl8187-macos-rs`.
+Privacy & Exposure Gate for `RustAir`.
 Scans trackable repository files and fails if any of the following are detected:
 - Personal host filesystem paths
 - Tracked `.pcap` / `.pcapng` / `.cap` captures

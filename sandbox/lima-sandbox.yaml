@@ -1,0 +1,55 @@
+minimumLimaVersion: 2.0.0
+
+base:
+  - template:_images/ubuntu
+
+vmType: "qemu"
+arch: "aarch64"
+cpus: 4
+memory: "4GiB"
+disk: "20GiB"
+
+# Isolamento: montiamo SOLO la cartella del progetto, NON la home del MacBook.
+# Se esegui `limactl start` da fuori, sostituisci `"."` con il percorso locale della repo sul tuo Mac.
+mounts:
+  - location: "."
+    mountPoint: "/workspace/rtl8187-macos-rs"
+    writable: true
+
+containerd:
+  system: false
+  user: false
+
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+
+      # 1. Impedisce al kernel Linux della sandbox di caricare il driver rtl8187:
+      #    vogliamo pilotare il chip interamente dal nostro driver Rust in user-space!
+      cat >/etc/modprobe.d/blacklist-rtl8187.conf <<'EOF'
+      blacklist rtl8187
+      EOF
+      rmmod rtl8187 2>/dev/null || true
+
+      # 2. Regola udev: permette all'utente non-root nella sandbox di accedere a 0846:4260
+      cat >/etc/udev/rules.d/99-rtl8187-userspace.rules <<'EOF'
+      SUBSYSTEM=="usb", ATTR{idVendor}=="0846", ATTR{idProduct}=="4260", MODE="0666"
+      EOF
+      udevadm control --reload-rules
+      udevadm trigger
+
+      # 3. Toolchain Rust + libusb + utilità diagnostiche USB/PCAP solo dentro la sandbox
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y --no-install-recommends \
+        build-essential \
+        pkg-config \
+        libusb-1.0-0-dev \
+        usbutils \
+        tcpdump \
+        rustc \
+        cargo \
+        nodejs \
+        npm

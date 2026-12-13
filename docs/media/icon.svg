@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="rtl8187-macos-rs emblem">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#f7fafb" stroke="#1b6c80" stroke-width="5" />
+  <circle cx="30" cy="30" r="5" fill="#93bac4" />
+  <circle cx="98" cy="30" r="5" fill="#93bac4" />
+  <polyline
+    points="22,82 40,82 50,38 66,90 80,54 106,54"
+    fill="none"
+    stroke="#1b6c80"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

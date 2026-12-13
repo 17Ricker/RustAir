@@ -1,0 +1,24 @@
+name: Hardware Report
+description: Share test results for an RTL8187B / RTL8187L adapter (please anonymize MACs & BSSIDs)
+labels: ["hardware"]
+body:
+  - type: input
+    id: usb_id
+    attributes:
+      label: USB VID:PID & Adapter Model
+      placeholder: "e.g., 0846:4260 NETGEAR WG111v3"
+    validations:
+      required: true
+  - type: input
+    id: revisions
+    attributes:
+      label: Silicon & EEPROM Details
+      placeholder: "e.g., hw_rev=RTL8187BvE, asic_rev=0, eeprom=93C46"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Observations (Sanitized)
+      description: Share RX_CONF readback, TSF delta, or quirk notes (use `02:xx:..` for any MACs).
+      render: text

@@ -1,0 +1,29 @@
+name: Feature Request
+description: Suggest an educational improvement, parser feature, or UI enhancement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What would you like to add or improve?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - Rust USB/802.11 Driver (src/)
+        - Interactive Academy (academy/)
+        - Docs / Translations (EN/ES/IT)
+        - Sandbox / CI Tooling
+    validations:
+      required: true
+  - type: checkboxes
+    id: passive-only
+    attributes:
+      label: Project Scope
+      options:
+        - label: This feature remains strictly passive RX / educational (no packet injection or deauth).
+          required: true

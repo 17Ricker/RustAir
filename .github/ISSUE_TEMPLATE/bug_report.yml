@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a crash, incorrect register decoding, or Academy UI issue
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS & Target Hardware
+      placeholder: "e.g., Lima Ubuntu ARM64 / macOS Sequoia Apple Silicon, WG111v3 0846:4260"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Logs / Output
+      description: IMPORTANT — remove real home SSIDs/BSSIDs and /Users/<username> paths before pasting.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I confirmed no `.pcap` files or real neighbor BSSIDs/SSIDs are attached.
+          required: true

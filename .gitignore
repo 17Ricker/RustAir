@@ -1,0 +1,60 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+*.pdb
+.cargo/config.toml
+.cargo/config.local.toml
+
+# Node / Vite / TypeScript (academy/)
+academy/node_modules/
+academy/dist/
+academy/dist-ssr/
+academy/.vite/
+*.local
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python (scripts/)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# RF Captures & Raw Hardware Dumps (privacy-sensitive)
+captures/
+*.pcap
+*.pcapng
+*.cap
+*.hccapx
+*.hc22000
+*raw-snapshot*.json
+*eeprom*.bin
+*dump*.bin
+
+# Environment, Secrets & Certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Lima / QEMU / macOS / IDE / Tooling
+.DS_Store
+._*
+.AppleDouble
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sock
+*.pid
+*.log
+.taste-skill/
